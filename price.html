@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국표준매입거래소 - 매입시세</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Calculator specific styles for this page */
+        .calculator-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            max-width: 600px;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .calc-header {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .calc-body {
+            padding: 2rem;
+        }
+
+        .calc-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .calc-group {
+            margin-bottom: 1.2rem;
+            flex: 1;
+        }
+
+        .calc-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .calc-group input,
+        .calc-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .calc-result {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 1rem;
+            border: 1px solid #eee;
+        }
+
+        .calc-result strong {
+            font-size: 2rem;
+            color: var(--primary-gold);
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-scale-balanced"></i> 한국표준매입거래소
+            </a>
+            <ul class="nav-links">
+                <li><a href="about.html">소개</a></li>
+                <li><a href="price.html" class="active">매입시세</a></li>
+                <li><a href="items.html">매입품목</a></li>
+                <li><a href="events.html">이벤트</a></li>
+                <li><a href="https://blog.naver.com/nasa54321" target="_blank">블로그</a></li>
+                <li><a href="reservation.html" class="btn-nav">방문예약</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>매입 시세</h1>
+            <p>실시간 시세를 확인하고 예상 매입가를 계산해보세요.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="calculator-card">
+                <div class="calc-header">
+                    <h3><i class="fa-solid fa-calculator"></i> 금 매입 계산기</h3>
+                </div>
+                <div class="calc-body">
+                    <div class="calc-row">
+                        <div class="calc-group">
+                            <label>순도</label>
+                            <select id="gold-type">
+                                <option value="24k">24k (99.9%)</option>
+                                <option value="18k">18k (75.0%)</option>
+                                <option value="14k">14k (58.5%)</option>
+                            </select>
+                        </div>
+                        <div class="calc-group">
+                            <label>단위</label>
+                            <div style="display: flex; gap: 10px; align-items: center; height: 42px;">
+                                <label style="margin:0; font-weight:400;"><input type="radio" name="unit" value="don"
+                                        checked> 돈 (3.75g)</label>
+                                <label style="margin:0; font-weight:400;"><input type="radio" name="unit" value="gram">
+                                    그램 (g)</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calc-group">
+                        <label>중량</label>
+                        <input type="number" id="weight-value" placeholder="중량 입력" min="0" step="0.01">
+                    </div>
+
+                    <div class="calc-group">
+                        <label>오늘의 시세 (3.75g 기준)</label>
+                        <input type="number" id="market-price" value="450000">
+                        <span style="font-size: 0.8rem; color: #999;">* 시세는 변동될 수 있습니다.</span>
+                    </div>
+
+                    <div class="calc-result">
+                        <span>예상 매입가</span>
+                        <strong id="result-price">0 원</strong>
+                    </div>
+
+                    <button id="calc-btn" class="btn btn-primary btn-full">계산하기</button>
+                </div>
+            </div>
+
+            <div class="price-table-container">
+                <div class="section-header">
+                    <h2>오늘의 금시세</h2>
+                    <p>2024년 11월 26일 기준</p>
+                </div>
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>품목</th>
+                            <th>순도</th>
+                            <th>매입가 (3.75g 기준)</th>
+                            <th>전일대비</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>순금</td>
+                            <td>24k (99.9%)</td>
+                            <td>450,000원</td>
+                            <td class="trend-up">▲ 2,000</td>
+                        </tr>
+                        <tr>
+                            <td>18k 금</td>
+                            <td>18k (75.0%)</td>
+                            <td>325,000원</td>
+                            <td class="trend-up">▲ 1,500</td>
+                        </tr>
+                        <tr>
+                            <td>14k 금</td>
+                            <td>14k (58.5%)</td>
+                            <td>251,000원</td>
+                            <td class="trend-flat">-</td>
+                        </tr>
+                        <tr>
+                            <td>백금</td>
+                            <td>Platinum</td>
+                            <td>165,000원</td>
+                            <td class="trend-down">▼ 1,000</td>
+                        </tr>
+                        <tr>
+                            <td>은</td>
+                            <td>Silver</td>
+                            <td>4,800원</td>
+                            <td class="trend-up">▲ 50</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem;">* 위 시세는 기준 시세이며, 실제
+                    매입가는 제품의 상태와 거래 시점에 따라 달라질 수 있습니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>한국표준매입거래소</h3>
+                    <p class="address"><strong>주소:</strong> 서울특별시 종로구 돈화문로24 경원빌딩 2층</p>
+                    <div class="contact-details">
+                        <p><strong>T.</strong> 070-4454-4258</p>
+                        <p><strong>F.</strong> 010-3508-0348</p>
+                    </div>
+                    <div class="biz-info">
+                        <p>상호명: 한국표준매입거래소 | 대표: 안경화</p>
+                        <p>사업자등록번호: 479-18-02062</p>
+                    </div>
+                </div>
+                <div class="footer-map">
+                    <div class="map-box">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <span>지도 보기</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2024 한국표준매입거래소. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

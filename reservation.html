@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국표준매입거래소 - 방문예약</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .reservation-form-wrapper {
+            background: #fff;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-scale-balanced"></i> 한국표준매입거래소
+            </a>
+            <ul class="nav-links">
+                <li><a href="about.html">소개</a></li>
+                <li><a href="price.html">매입시세</a></li>
+                <li><a href="items.html">매입품목</a></li>
+                <li><a href="events.html">이벤트</a></li>
+                <li><a href="https://blog.naver.com/nasa54321" target="_blank">블로그</a></li>
+                <li><a href="reservation.html" class="active btn-nav">방문예약</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <h1>방문 예약</h1>
+            <p>미리 예약하시면 더욱 빠르고 편리하게 상담받으실 수 있습니다.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container reservation-container">
+            <div class="reservation-form-wrapper">
+                <form id="reservation-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="res-name">성함 <span class="required">*</span></label>
+                            <input type="text" id="res-name" required placeholder="홍길동">
+                        </div>
+                        <div class="form-group">
+                            <label for="res-company">업체명 <span class="required">*</span></label>
+                            <input type="text" id="res-company" required placeholder="개인일 경우 '개인' 입력">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="res-email">이메일 <span class="required">*</span></label>
+                            <input type="email" id="res-email" required placeholder="example@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="res-phone">연락처 <span class="required">*</span></label>
+                            <input type="tel" id="res-phone" required placeholder="010-1234-5678">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="res-message">문의 내용</label>
+                        <textarea id="res-message" rows="4" placeholder="매입 희망 품목이나 방문 예정 시간을 적어주세요."></textarea>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="res-privacy" required>
+                        <label for="res-privacy">개인정보 수집 및 이용에 동의합니다. <span class="required">*</span></label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">예약 신청하기</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>한국표준매입거래소</h3>
+                    <p class="address"><strong>주소:</strong> 서울특별시 종로구 돈화문로24 경원빌딩 2층</p>
+                    <div class="contact-details">
+                        <p><strong>T.</strong> 070-4454-4258</p>
+                        <p><strong>F.</strong> 010-3508-0348</p>
+                    </div>
+                    <div class="biz-info">
+                        <p>상호명: 한국표준매입거래소 | 대표: 안경화</p>
+                        <p>사업자등록번호: 479-18-02062</p>
+                    </div>
+                </div>
+                <div class="footer-map">
+                    <div class="map-box">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <span>지도 보기</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">&copy; 2024 한국표준매입거래소. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
